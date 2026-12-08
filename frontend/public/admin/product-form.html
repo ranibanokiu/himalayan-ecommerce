@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add / Edit Product — HIMALAYAN Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="admin-shell flex">
+  <div id="admin-sidebar-slot"></div>
+  <div class="flex-1 min-w-0 flex flex-col">
+    <div id="admin-topbar-slot"></div>
+    <main class="p-6 lg:p-8 max-w-5xl">
+      <form id="product-form" class="space-y-7">
+        <section class="bg-white border border-[#E2D7C8] p-7 space-y-4">
+          <h2 class="font-serif text-2xl">Product Details</h2>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label class="hm-label">Title *</label><input name="title" required class="hm-input" /></div>
+            <div><label class="hm-label">URL Slug *</label><input name="slug" required class="hm-input" /></div>
+            <div><label class="hm-label">SKU *</label><input name="sku" required class="hm-input" /></div>
+            <div><label class="hm-label">Category *</label><select id="pf-category" name="category_id" required class="hm-input"></select></div>
+            <div><label class="hm-label">Collection</label><select id="pf-collection" name="collection_id" class="hm-input"></select></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="hm-label">Regular Price (PKR) *</label><input name="base_price" type="number" step="1" required class="hm-input" /></div>
+              <div><label class="hm-label">Sale Price (PKR)</label><input name="sale_price" type="number" step="1" class="hm-input" /></div>
+            </div>
+            <div class="sm:col-span-2"><label class="hm-label">Short Description</label><input name="short_description" class="hm-input" /></div>
+            <div class="sm:col-span-2"><label class="hm-label">Full Description *</label><textarea name="description" required rows="4" class="hm-input"></textarea></div>
+            <div><label class="hm-label">Material</label><input name="material" class="hm-input" /></div>
+            <div><label class="hm-label">Dimensions</label><input name="dimensions" class="hm-input" placeholder="38 cm W × 28 cm H × 14 cm D" /></div>
+            <div><label class="hm-label">Weight (grams)</label><input name="weight_grams" type="number" class="hm-input" /></div>
+            <div><label class="hm-label">Video URL (Optional)</label><input name="video_url" class="hm-input" /></div>
+            <div class="sm:col-span-2"><label class="hm-label">3D Model URL (.glb / .gltf)</label><input name="model_3d_url" class="hm-input" placeholder="/uploads/handbag.glb" /></div>
+          </div>
+          <div class="flex flex-wrap gap-6 pt-2 text-xs">
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="is_published" checked class="accent-[#29251F]" /> Published</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="is_best_seller" class="accent-[#29251F]" /> Best Seller</label>
+            <label class="inline-flex items-center gap-2"><input type="checkbox" name="is_new_arrival" class="accent-[#29251F]" /> New Arrival</label>
+          </div>
+        </section>
+
+        <section class="bg-white border border-[#E2D7C8] p-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-serif text-2xl">Color &amp; Size Variants</h2>
+            <button type="button" id="add-variant-btn" class="hm-btn-secondary px-4 py-2 text-[10px]">+ Add Variant</button>
+          </div>
+          <div id="pf-variants" class="space-y-3"></div>
+        </section>
+
+        <section class="bg-white border border-[#E2D7C8] p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-serif text-2xl">Product Media &amp; 3D Assets</h2>
+            <div class="flex items-center gap-3">
+              <label class="hm-btn-secondary px-4 py-2 text-[10px] cursor-pointer">
+                Upload Image / GLB
+                <input id="media-upload-input" type="file" accept=".jpg,.jpeg,.png,.webp,.avif,.svg,.glb,.gltf" class="hidden" />
+              </label>
+              <button type="button" id="add-image-btn" class="hm-btn-secondary px-4 py-2 text-[10px]">+ Add Image URL</button>
+            </div>
+          </div>
+          <div id="pf-images" class="space-y-3"></div>
+        </section>
+
+        <div class="flex gap-4">
+          <button type="submit" class="hm-btn-primary">Save Product</button>
+          <a href="/admin/products.html" class="hm-btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </main>
+  </div>
+  <script type="module">
+    import { initAdminProductForm } from "/assets/js/admin/admin-catalog.js";
+    initAdminProductForm();
+  </script>
+</body>
+</html>

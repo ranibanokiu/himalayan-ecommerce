@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 840" role="img" aria-label="HIMALAYAN Architectural Sandstone Editorial Campaign">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#29231D"/>
+      <stop offset="50%" stop-color="#3E3228"/>
+      <stop offset="100%" stop-color="#1A1612"/>
+    </linearGradient>
+    <radialGradient id="archLight" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#E8D7BF" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#9B8065" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#1A1612" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="840" fill="url(#bg)"/>
+  <rect width="1600" height="840" fill="url(#archLight)"/>
+  <!-- Classical Architectural Archways -->
+  <path d="M510,840 L510,330 C510,130 1090,130 1090,330 L1090,840 Z" fill="#D8C7B1" opacity="0.08"/>
+  <path d="M565,840 L565,355 C565,195 1035,195 1035,355 L1035,840 Z" fill="none" stroke="#D8C7B1" stroke-opacity="0.26" stroke-width="1.5"/>
+  <path d="M620,840 L620,380 C620,255 980,255 980,380 L980,840 Z" fill="none" stroke="#F5F0E8" stroke-opacity="0.12" stroke-width="1"/>
+  <!-- Side Architectural Columns -->
+  <line x1="220" y1="0" x2="220" y2="840" stroke="#D8C7B1" stroke-opacity="0.12" stroke-width="1"/>
+  <line x1="1380" y1="0" x2="1380" y2="840" stroke="#D8C7B1" stroke-opacity="0.12" stroke-width="1"/>
+</svg>

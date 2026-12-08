@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account — HIMALAYAN</title>
+  <meta name="description" content="Manage your HIMALAYAN orders, delivery addresses, return requests, wishlist, and profile settings." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="bg-ivory text-charcoal">
+  <div id="hm-header-slot"></div>
+
+  <main class="hm-container py-14 sm:py-20 space-y-10">
+    <header class="flex flex-wrap items-end justify-between gap-4 pb-8 border-b border-[#E2D7C8]">
+      <div>
+        <p class="hm-eyebrow mb-1">Client Dashboard</p>
+        <h1 id="account-user-name" class="hm-heading-lg">My Account</h1>
+        <p id="account-user-email" class="text-xs text-[#9B8065] mt-1"></p>
+      </div>
+      <div class="flex gap-3">
+        <a href="/wishlist.html" class="hm-btn-secondary py-2.5 text-[10px]">Wishlist</a>
+        <button type="button" id="account-logout-btn" class="hm-btn-primary py-2.5 text-[10px]">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="grid lg:grid-cols-12 gap-10 items-start">
+      <nav class="lg:col-span-3 flex lg:flex-col gap-2 overflow-x-auto">
+        <button type="button" data-acc-tab="orders" class="text-left px-5 py-3.5 text-xs uppercase tracking-[0.18em] bg-[#29251F] text-[#F5F0E8] border border-[#E2D7C8]">Orders</button>
+        <button type="button" data-acc-tab="addresses" class="text-left px-5 py-3.5 text-xs uppercase tracking-[0.18em] bg-white border border-[#E2D7C8]">Addresses</button>
+        <button type="button" data-acc-tab="returns" class="text-left px-5 py-3.5 text-xs uppercase tracking-[0.18em] bg-white border border-[#E2D7C8]">Returns</button>
+        <button type="button" data-acc-tab="profile" class="text-left px-5 py-3.5 text-xs uppercase tracking-[0.18em] bg-white border border-[#E2D7C8]">Profile &amp; Security</button>
+        <button type="button" data-acc-tab="notifications" class="text-left px-5 py-3.5 text-xs uppercase tracking-[0.18em] bg-white border border-[#E2D7C8]">Notifications</button>
+      </nav>
+
+      <div class="lg:col-span-9">
+        <section data-acc-panel="orders" class="space-y-5">
+          <h2 class="font-serif text-2xl">Order History</h2>
+          <div id="account-orders-list" class="space-y-4"></div>
+        </section>
+
+        <section data-acc-panel="addresses" class="hidden space-y-6">
+          <h2 class="font-serif text-2xl">Saved Addresses</h2>
+          <div id="account-addresses-list" class="space-y-3"></div>
+          <form id="address-form" class="bg-white border border-[#E2D7C8] p-7 space-y-4">
+            <h3 class="font-serif text-xl">Add New Address</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <input name="label" placeholder="Label (Home, Studio)" value="Home" class="hm-input text-xs" />
+              <input name="recipient_name" required placeholder="Recipient Full Name *" class="hm-input text-xs" />
+              <input name="phone" required placeholder="Phone *" class="hm-input text-xs" />
+              <input name="city" required placeholder="City *" class="hm-input text-xs" />
+              <input name="line1" required placeholder="Street Address *" class="hm-input text-xs sm:col-span-2" />
+              <input name="line2" placeholder="Apartment / Landmark" class="hm-input text-xs sm:col-span-2" />
+              <input name="postal_code" required placeholder="Postal Code *" class="hm-input text-xs" />
+              <input name="country" value="Pakistan" class="hm-input text-xs" />
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs"><input type="checkbox" name="is_default" class="accent-[#29251F]" /> Set as default address</label>
+            <div><button type="submit" class="hm-btn-primary">Save Address</button></div>
+          </form>
+        </section>
+
+        <section data-acc-panel="returns" class="hidden space-y-4">
+          <h2 class="font-serif text-2xl">Return Requests</h2>
+          <div id="account-returns-list" class="space-y-3"></div>
+        </section>
+
+        <section data-acc-panel="profile" class="hidden space-y-8">
+          <form id="profile-form" class="bg-white border border-[#E2D7C8] p-7 space-y-4">
+            <h2 class="font-serif text-2xl">Profile Information</h2>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div><label class="hm-label">Full Name</label><input name="full_name" required class="hm-input" /></div>
+              <div><label class="hm-label">Phone</label><input name="phone" class="hm-input" /></div>
+            </div>
+            <button type="submit" class="hm-btn-primary">Update Profile</button>
+          </form>
+
+          <form id="password-form" class="bg-white border border-[#E2D7C8] p-7 space-y-4">
+            <h2 class="font-serif text-2xl">Change Password</h2>
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div><label class="hm-label">Current Password</label><input name="current_password" type="password" required class="hm-input" /></div>
+              <div><label class="hm-label">New Password</label><input name="new_password" type="password" required minlength="8" class="hm-input" /></div>
+              <div><label class="hm-label">Confirm Password</label><input name="confirm_password" type="password" required minlength="8" class="hm-input" /></div>
+            </div>
+            <button type="submit" class="hm-btn-secondary">Update Password</button>
+          </form>
+        </section>
+
+        <section data-acc-panel="notifications" class="hidden space-y-4">
+          <h2 class="font-serif text-2xl">Notifications</h2>
+          <div id="account-notifications" class="space-y-3"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="hm-footer-slot"></div>
+  <script type="module" src="/assets/js/pages/account.js"></script>
+</body>
+</html>

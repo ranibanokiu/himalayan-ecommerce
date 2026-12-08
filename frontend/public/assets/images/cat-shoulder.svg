@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="HIMALAYAN Sculpted Warm Taupe Shoulder Bag">
+  <defs>
+    <linearGradient id="studioBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF6F0"/>
+      <stop offset="75%" stop-color="#EFE6D9"/>
+      <stop offset="100%" stop-color="#E2D4C1"/>
+    </linearGradient>
+    <linearGradient id="taupeBody" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#BAA188"/>
+      <stop offset="45%" stop-color="#9B8065"/>
+      <stop offset="85%" stop-color="#765E47"/>
+      <stop offset="100%" stop-color="#5B4734"/>
+    </linearGradient>
+    <linearGradient id="taupeFlap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C5AD94"/>
+      <stop offset="65%" stop-color="#A4896E"/>
+      <stop offset="100%" stop-color="#7F664E"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6E5C0"/>
+      <stop offset="50%" stop-color="#D4B27D"/>
+      <stop offset="100%" stop-color="#8C6A3D"/>
+    </linearGradient>
+    <filter id="drop" x="-20%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="26" stdDeviation="20" flood-color="#29251F" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#studioBg)"/>
+  <ellipse cx="400" cy="805" rx="205" ry="22" fill="#29251F" opacity="0.15"/>
+  <g transform="translate(160, 210)" filter="url(#drop)">
+    <!-- Sculptural Curved Strap -->
+    <path d="M88,330 C88,58 392,58 392,330" fill="none" stroke="#856C54" stroke-width="24" stroke-linecap="round"/>
+    <path d="M96,322 C98,74 382,74 384,322" fill="none" stroke="#CBB49B" stroke-opacity="0.42" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Brass Strap Anchors -->
+    <rect x="74" y="302" width="28" height="40" rx="5" fill="url(#brass)"/>
+    <rect x="378" y="302" width="28" height="40" rx="5" fill="url(#brass)"/>
+    <!-- Crescent Sculpted Body -->
+    <path d="M36,310 Q240,382 444,310 L424,524 Q240,606 56,524 Z" fill="url(#taupeBody)"/>
+    <!-- Curved Front Flap -->
+    <path d="M46,314 Q240,388 434,314 L420,418 Q240,486 60,418 Z" fill="url(#taupeFlap)"/>
+    <path d="M62,412 Q240,478 418,412" fill="none" stroke="#EBDDC9" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <!-- Brushed Brass Clasp -->
+    <rect x="210" y="422" width="60" height="32" rx="6" fill="url(#brass)"/>
+    <rect x="225" y="432" width="30" height="12" rx="2" fill="#6F5740"/>
+  </g>
+</svg>

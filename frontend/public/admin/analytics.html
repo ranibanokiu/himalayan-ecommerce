@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Analytics — HIMALAYAN Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="admin-shell flex">
+  <div id="admin-sidebar-slot"></div>
+  <div class="flex-1 min-w-0 flex flex-col">
+    <div id="admin-topbar-slot"></div>
+    <main class="p-6 lg:p-8 space-y-8">
+      <section id="analytics-kpis" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></section>
+      <section class="bg-white border border-[#E2D7C8] p-6">
+        <h2 class="font-serif text-2xl mb-4">Monthly Revenue Performance</h2>
+        <div id="analytics-sales-chart"></div>
+      </section>
+      <section class="grid lg:grid-cols-2 gap-6">
+        <div class="bg-white border border-[#E2D7C8] p-6">
+          <h2 class="font-serif text-2xl mb-4">Revenue by Silhouette Category</h2>
+          <div id="analytics-categories"></div>
+        </div>
+        <div class="bg-white border border-[#E2D7C8] p-6">
+          <h2 class="font-serif text-2xl mb-4">Orders by Status</h2>
+          <div id="analytics-statuses"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module">
+    import { initAdminAnalytics } from "/assets/js/admin/admin-commerce.js";
+    initAdminAnalytics();
+  </script>
+</body>
+</html>

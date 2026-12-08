@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homepage CMS — HIMALAYAN Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="admin-shell flex">
+  <div id="admin-sidebar-slot"></div>
+  <div class="flex-1 min-w-0 flex flex-col">
+    <div id="admin-topbar-slot"></div>
+    <main class="p-6 lg:p-8 max-w-4xl">
+      <form id="cms-form" class="bg-white border border-[#E2D7C8] p-7 sm:p-9 space-y-6">
+        <h2 class="font-serif text-2xl">Editorial Homepage Content</h2>
+        <div class="space-y-4">
+          <div><label class="hm-label">Announcement Bar</label><input name="announcement_bar" class="hm-input" /></div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label class="hm-label">Hero Eyebrow</label><input name="hero_eyebrow" class="hm-input" /></div>
+            <div><label class="hm-label">Hero Headline</label><input name="hero_headline" class="hm-input" /></div>
+          </div>
+          <div><label class="hm-label">Hero Supporting Text</label><textarea name="hero_subtext" rows="2" class="hm-input"></textarea></div>
+          <div><label class="hm-label">Hero Image URL</label><input name="hero_image_url" class="hm-input" /></div>
+          <div class="grid sm:grid-cols-2 gap-4 pt-3 border-t border-[#E2D7C8]">
+            <div><label class="hm-label">Brand Story Headline</label><input name="story_headline" class="hm-input" /></div>
+            <div><label class="hm-label">Brand Story Image URL</label><input name="story_image_url" class="hm-input" /></div>
+          </div>
+          <div><label class="hm-label">Brand Story Copy</label><textarea name="story_body" rows="3" class="hm-input"></textarea></div>
+          <div class="grid sm:grid-cols-2 gap-4 pt-3 border-t border-[#E2D7C8]">
+            <div><label class="hm-label">Campaign Headline</label><input name="campaign_headline" class="hm-input" /></div>
+            <div><label class="hm-label">Campaign Image URL</label><input name="campaign_image_url" class="hm-input" /></div>
+          </div>
+          <div><label class="hm-label">Campaign Subtext</label><input name="campaign_subtext" class="hm-input" /></div>
+        </div>
+        <button type="submit" class="hm-btn-primary">Publish Homepage Content</button>
+      </form>
+    </main>
+  </div>
+  <script type="module">
+    import { initAdminCms } from "/assets/js/admin/admin-system.js";
+    initAdminCms();
+  </script>
+</body>
+</html>

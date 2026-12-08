@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customers — HIMALAYAN Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="admin-shell flex">
+  <div id="admin-sidebar-slot"></div>
+  <div class="flex-1 min-w-0 flex flex-col">
+    <div id="admin-topbar-slot"></div>
+    <main class="p-6 lg:p-8 space-y-6">
+      <input id="cust-search" type="search" placeholder="Search by name, email, or phone…" class="hm-input max-w-sm text-xs" />
+      <div class="bg-white border border-[#E2D7C8] overflow-x-auto">
+        <table class="w-full text-left">
+          <thead class="bg-[#FAF7F2] text-[10px] uppercase tracking-[0.18em] text-[#9B8065]">
+            <tr><th class="p-4">Name</th><th class="p-4">Email</th><th class="p-4">Phone</th><th class="p-4">Orders</th><th class="p-4">Total Spent</th><th class="p-4">Joined</th></tr>
+          </thead>
+          <tbody id="customers-tbody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script type="module">
+    import { initAdminCustomers } from "/assets/js/admin/admin-commerce.js";
+    initAdminCustomers();
+  </script>
+</body>
+</html>

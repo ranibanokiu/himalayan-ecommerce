@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coupons — HIMALAYAN Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="admin-shell flex">
+  <div id="admin-sidebar-slot"></div>
+  <div class="flex-1 min-w-0 flex flex-col">
+    <div id="admin-topbar-slot"></div>
+    <main class="p-6 lg:p-8 grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 bg-white border border-[#E2D7C8] overflow-x-auto">
+        <table class="w-full text-left">
+          <thead class="bg-[#FAF7F2] text-[10px] uppercase tracking-[0.18em] text-[#9B8065]">
+            <tr><th class="p-4">Code</th><th class="p-4">Discount</th><th class="p-4">Min Order</th><th class="p-4">Used</th><th class="p-4">Status</th><th class="p-4 text-right">Action</th></tr>
+          </thead>
+          <tbody id="coupons-tbody"></tbody>
+        </table>
+      </div>
+      <form id="coupon-form" class="lg:col-span-5 bg-white border border-[#E2D7C8] p-7 space-y-4">
+        <h2 class="font-serif text-2xl">Create Coupon</h2>
+        <div><label class="hm-label">Code *</label><input name="code" required class="hm-input uppercase" placeholder="ATELIER15" /></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="hm-label">Type</label><select name="discount_type" class="hm-input"><option value="percentage">Percentage (%)</option><option value="fixed">Fixed (PKR)</option></select></div>
+          <div><label class="hm-label">Value *</label><input name="discount_value" type="number" step="0.01" required class="hm-input" /></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="hm-label">Min Order (PKR)</label><input name="min_order_amount" type="number" value="0" class="hm-input" /></div>
+          <div><label class="hm-label">Max Discount (PKR)</label><input name="max_discount_amount" type="number" class="hm-input" /></div>
+        </div>
+        <div><label class="hm-label">Usage Limit</label><input name="usage_limit" type="number" class="hm-input" /></div>
+        <div><label class="hm-label">Description</label><input name="description" class="hm-input" /></div>
+        <button type="submit" class="hm-btn-primary w-full">Create Coupon</button>
+      </form>
+    </main>
+  </div>
+  <script type="module">
+    import { initAdminCoupons } from "/assets/js/admin/admin-commerce.js";
+    initAdminCoupons();
+  </script>
+</body>
+</html>

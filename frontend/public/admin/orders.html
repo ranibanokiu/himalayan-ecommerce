@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orders &amp; Returns — HIMALAYAN Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="admin-shell flex">
+  <div id="admin-sidebar-slot"></div>
+  <div class="flex-1 min-w-0 flex flex-col">
+    <div id="admin-topbar-slot"></div>
+    <main class="p-6 lg:p-8 space-y-8">
+      <div class="flex flex-wrap gap-4">
+        <input id="orders-search" type="search" placeholder="Search order #, client, tracking…" class="hm-input max-w-sm text-xs" />
+        <select id="orders-status-filter" class="hm-input w-auto text-xs">
+          <option value="">All Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="processing">Processing</option>
+          <option value="shipped">Shipped</option>
+          <option value="out_for_delivery">Out for Delivery</option>
+          <option value="delivered">Delivered</option>
+          <option value="cancelled">Cancelled</option>
+          <option value="returned">Returned</option>
+          <option value="refunded">Refunded</option>
+        </select>
+      </div>
+      <div class="bg-white border border-[#E2D7C8] overflow-x-auto">
+        <table class="w-full text-left">
+          <thead class="bg-[#FAF7F2] text-[10px] uppercase tracking-[0.18em] text-[#9B8065]">
+            <tr><th class="p-4">Order</th><th class="p-4">Client</th><th class="p-4">Total</th><th class="p-4">Status</th><th class="p-4">Courier &amp; Tracking</th><th class="p-4 text-right">Save</th></tr>
+          </thead>
+          <tbody id="orders-tbody"></tbody>
+        </table>
+      </div>
+
+      <section class="bg-white border border-[#E2D7C8] overflow-x-auto">
+        <div class="p-5 border-b border-[#E2D7C8]"><h2 class="font-serif text-2xl">Return Requests</h2></div>
+        <table class="w-full text-left">
+          <thead class="bg-[#FAF7F2] text-[10px] uppercase tracking-[0.18em] text-[#9B8065]">
+            <tr><th class="p-3.5">Order #</th><th class="p-3.5">Reason</th><th class="p-3.5">Status</th><th class="p-3.5 text-right">Action</th></tr>
+          </thead>
+          <tbody id="admin-returns-tbody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script type="module">
+    import { initAdminOrders } from "/assets/js/admin/admin-commerce.js";
+    initAdminOrders();
+  </script>
+</body>
+</html>

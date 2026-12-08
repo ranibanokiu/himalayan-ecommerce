@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Sign In — HIMALAYAN Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="min-h-screen bg-[#29251F] text-[#F5F0E8] flex items-center justify-center p-6">
+  <main class="w-full max-w-md bg-[#FAF7F2] text-[#29251F] border border-[#D8C7B1] p-9 sm:p-11 space-y-6 shadow-editorial">
+    <div class="text-center space-y-2">
+      <p class="font-serif text-3xl tracking-[0.3em] uppercase">HIMALAYAN</p>
+      <p class="hm-eyebrow">Atelier Admin Portal</p>
+    </div>
+    <form id="admin-login-form" class="space-y-4">
+      <div><label class="hm-label">Staff Email</label><input name="email" type="email" required class="hm-input" /></div>
+      <div><label class="hm-label">Password</label><input name="password" type="password" required class="hm-input" /></div>
+      <button type="submit" class="hm-btn-primary w-full">Sign In to Admin</button>
+    </form>
+    <p class="text-center text-xs text-[#9B8065]"><a href="/index.html" class="hover:underline">&larr; Return to Storefront</a></p>
+  </main>
+  <script type="module">
+    import { initAdminLogin } from "/assets/js/admin/admin-system.js";
+    initAdminLogin();
+  </script>
+</body>
+</html>

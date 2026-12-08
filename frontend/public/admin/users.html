@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Users &amp; Roles — HIMALAYAN Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="admin-shell flex">
+  <div id="admin-sidebar-slot"></div>
+  <div class="flex-1 min-w-0 flex flex-col">
+    <div id="admin-topbar-slot"></div>
+    <main class="p-6 lg:p-8 space-y-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 bg-white border border-[#E2D7C8] overflow-x-auto">
+          <table class="w-full text-left">
+            <thead class="bg-[#FAF7F2] text-[10px] uppercase tracking-[0.18em] text-[#9B8065]">
+              <tr><th class="p-4">Name</th><th class="p-4">Email</th><th class="p-4">Role</th><th class="p-4 text-right">Save</th></tr>
+            </thead>
+            <tbody id="admin-users-tbody"></tbody>
+          </table>
+        </div>
+        <form id="admin-user-form" class="lg:col-span-5 bg-white border border-[#E2D7C8] p-7 space-y-4">
+          <h2 class="font-serif text-2xl">Add Staff Member</h2>
+          <div><label class="hm-label">Full Name *</label><input name="full_name" required class="hm-input" /></div>
+          <div><label class="hm-label">Email *</label><input name="email" type="email" required class="hm-input" /></div>
+          <div><label class="hm-label">Password *</label><input name="password" type="password" required minlength="8" class="hm-input" /></div>
+          <div>
+            <label class="hm-label">Role *</label>
+            <select name="role_name" class="hm-input">
+              <option value="order_manager">Order Manager</option>
+              <option value="store_manager">Store Manager</option>
+              <option value="super_admin">Super Admin</option>
+            </select>
+          </div>
+          <button type="submit" class="hm-btn-primary w-full">Create Staff User</button>
+        </form>
+      </div>
+      <section class="bg-white border border-[#E2D7C8] p-6">
+        <h2 class="font-serif text-2xl mb-4">Recent Security Audit Logs</h2>
+        <div id="audit-logs-list"></div>
+      </section>
+    </main>
+  </div>
+  <script type="module">
+    import { initAdminUsers } from "/assets/js/admin/admin-system.js";
+    initAdminUsers();
+  </script>
+</body>
+</html>

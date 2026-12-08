@@ -1,0 +1,91 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: himalayan_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-himalayan_db}
+      POSTGRES_USER: ${POSTGRES_USER:-himalayan_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-himalayan_dev_pass}
+    volumes:
+      - himalayan_pgdata:/var/lib/postgresql/data
+    networks:
+      - himalayan_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-himalayan_user} -d ${POSTGRES_DB:-himalayan_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: himalayan_backend
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-himalayan_user}:${POSTGRES_PASSWORD:-himalayan_dev_pass}@db:5432/${POSTGRES_DB:-himalayan_db}
+      SECRET_KEY: ${SECRET_KEY:-dev-only-change-me-before-production-use-64-bytes-entropy-key}
+      RUN_DEV_SEED: ${RUN_DEV_SEED:-true}
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - himalayan_uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - himalayan_net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/health || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: himalayan_frontend
+    restart: unless-stopped
+    networks:
+      - himalayan_net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: himalayan_nginx
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+    networks:
+      - himalayan_net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/health || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  himalayan_pgdata:
+    driver: local
+  himalayan_uploads:
+    driver: local
+
+networks:
+  himalayan_net:
+    driver: bridge

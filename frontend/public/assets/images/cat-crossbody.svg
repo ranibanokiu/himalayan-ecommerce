@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="HIMALAYAN Charcoal Saddle Crossbody Bag">
+  <defs>
+    <linearGradient id="studioBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF6F0"/>
+      <stop offset="75%" stop-color="#EFE6D9"/>
+      <stop offset="100%" stop-color="#E1D3BF"/>
+    </linearGradient>
+    <linearGradient id="charcoalBody" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#484139"/>
+      <stop offset="45%" stop-color="#2B2620"/>
+      <stop offset="100%" stop-color="#14110E"/>
+    </linearGradient>
+    <linearGradient id="charcoalFlap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#524A41"/>
+      <stop offset="65%" stop-color="#312C25"/>
+      <stop offset="100%" stop-color="#1D1A15"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6E5C0"/>
+      <stop offset="50%" stop-color="#D4B27D"/>
+      <stop offset="100%" stop-color="#8A693C"/>
+    </linearGradient>
+    <filter id="drop" x="-20%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="26" stdDeviation="20" flood-color="#1D1A15" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#studioBg)"/>
+  <ellipse cx="400" cy="810" rx="185" ry="22" fill="#29251F" opacity="0.2"/>
+  <g transform="translate(190, 165)" filter="url(#drop)">
+    <path d="M84,352 C84,42 336,42 336,352" fill="none" stroke="#29251F" stroke-width="15"/>
+    <path d="M90,344 C92,56 328,56 330,344" fill="none" stroke="#685F54" stroke-opacity="0.4" stroke-width="2.5"/>
+    <rect x="66" y="330" width="30" height="40" rx="4" fill="url(#brass)"/>
+    <rect x="324" y="330" width="30" height="40" rx="4" fill="url(#brass)"/>
+    <path d="M44,352 L376,352 L376,538 C376,612 310,646 210,646 C110,646 44,612 44,538 Z" fill="url(#charcoalBody)"/>
+    <path d="M44,352 L376,352 L364,474 C346,522 288,546 210,546 C132,546 74,522 56,474 Z" fill="url(#charcoalFlap)"/>
+    <path d="M68,468 C86,512 140,534 210,534 C280,534 334,512 352,468" fill="none" stroke="#9B8065" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <rect x="184" y="502" width="52" height="62" rx="7" fill="url(#brass)"/>
+    <rect x="198" y="518" width="24" height="30" rx="3" fill="#231F1A"/>
+    <rect x="206" y="527" width="8" height="12" rx="1.5" fill="url(#brass)"/>
+  </g>
+</svg>

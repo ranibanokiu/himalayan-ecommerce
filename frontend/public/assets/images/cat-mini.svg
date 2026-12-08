@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="HIMALAYAN Warm Sand Architectural Mini Bag">
+  <defs>
+    <linearGradient id="studioBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF6F0"/>
+      <stop offset="75%" stop-color="#EFE6D9"/>
+      <stop offset="100%" stop-color="#E2D5C3"/>
+    </linearGradient>
+    <linearGradient id="sandBody" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#EFE3D3"/>
+      <stop offset="48%" stop-color="#D8C7B1"/>
+      <stop offset="100%" stop-color="#B09B82"/>
+    </linearGradient>
+    <linearGradient id="sandFlap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6EDE0"/>
+      <stop offset="70%" stop-color="#DFCEB8"/>
+      <stop offset="100%" stop-color="#C0AC93"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6E5C0"/>
+      <stop offset="50%" stop-color="#D4B27D"/>
+      <stop offset="100%" stop-color="#8B693D"/>
+    </linearGradient>
+    <filter id="drop" x="-20%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="24" stdDeviation="18" flood-color="#29251F" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#studioBg)"/>
+  <ellipse cx="400" cy="795" rx="165" ry="20" fill="#29251F" opacity="0.14"/>
+  <g transform="translate(225, 295)" filter="url(#drop)">
+    <path d="M110,160 C110,64 240,64 240,160" fill="none" stroke="#C5B096" stroke-width="20" stroke-linecap="round"/>
+    <path d="M116,154 C120,76 230,76 234,154" fill="none" stroke="#FAF6F0" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+    <path d="M44,160 L306,160 L332,462 C333,478 320,492 304,492 L46,492 C30,492 17,478 18,462 Z" fill="url(#sandBody)"/>
+    <path d="M44,160 L306,160 L290,282 L60,282 Z" fill="url(#sandFlap)"/>
+    <path d="M62,276 L288,276" stroke="#9B8065" stroke-opacity="0.32" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <circle cx="175" cy="282" r="20" fill="url(#brass)"/>
+    <circle cx="175" cy="282" r="9" fill="#9B8065"/>
+    <circle cx="175" cy="282" r="4" fill="url(#brass)"/>
+  </g>
+</svg>

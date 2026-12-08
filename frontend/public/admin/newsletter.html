@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Newsletter — HIMALAYAN Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="admin-shell flex">
+  <div id="admin-sidebar-slot"></div>
+  <div class="flex-1 min-w-0 flex flex-col">
+    <div id="admin-topbar-slot"></div>
+    <main class="p-6 lg:p-8 space-y-6">
+      <div class="flex justify-end">
+        <a href="/api/v1/admin/newsletter/export" class="hm-btn-secondary">Export Active CSV</a>
+      </div>
+      <div class="bg-white border border-[#E2D7C8] overflow-x-auto">
+        <table class="w-full text-left">
+          <thead class="bg-[#FAF7F2] text-[10px] uppercase tracking-[0.18em] text-[#9B8065]">
+            <tr><th class="p-4">Email</th><th class="p-4">Name</th><th class="p-4">Source</th><th class="p-4">Subscribed</th><th class="p-4 text-right">Action</th></tr>
+          </thead>
+          <tbody id="newsletter-tbody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script type="module">
+    import { initAdminNewsletter } from "/assets/js/admin/admin-system.js";
+    initAdminNewsletter();
+  </script>
+</body>
+</html>
